@@ -17,9 +17,10 @@
       {%- for article in blog.articles limit: 3 -%}
         {% render 'article-card', article: article %}
       {%- else -%}
-        {%- for i in (1..3) -%}
+        {%- assign stock_photos = 'journal-salad.jpg,journal-herbs.jpg,journal-smoothie.jpg' | split: ',' -%}
+        {%- for i in (0..2) -%}
           <div class="post">
-            <div class="post__media"><div class="card__ph"><img src="{{ 'leaf-dark.png' | asset_url }}" alt="" width="111" height="105"><span>{{ 'blog.placeholder' | t }}</span></div></div>
+            <div class="post__media"><img src="{{ stock_photos[i] | asset_url }}" alt="" loading="lazy" width="1200" height="900"></div>
             <p class="eyebrow muted">{{ 'blog.journal' | t }}</p>
             <h3>{{ 'blog.placeholder_title' | t }}</h3>
           </div>

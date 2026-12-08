@@ -41,19 +41,19 @@ const COLLECTIONS = [
     handle: "home",
     title: "Home",
     blurb: "Low-tox home goods, candles and small things that make a space feel calm.",
-    image: "assets/img/store-interior-sm.jpg",
+    image: "assets/img/tile-home.jpg",
   },
   {
     handle: "snacks",
     title: "Snacks",
     blurb: "Better-for-you snacks, drink mixes and pantry staples.",
-    image: null,
+    image: "assets/img/tile-snacks.jpg",
   },
   {
     handle: "supplements",
     title: "Supplements",
     blurb: "Practitioner-quality vitamins, minerals, tinctures and functional mushrooms.",
-    image: null,
+    image: "assets/img/tile-supplements.jpg",
   },
   {
     handle: "sale",
@@ -536,7 +536,7 @@ function initShop() {
     const note = count ? `${count} products` : "Shop";
     if (c.image) {
       return `<a class="tile" href="${collectionUrl(c.handle)}">
-        <img src="${c.image}" alt="" loading="lazy" style="${c.handle === "home" ? "object-position:85% 50%" : ""}">
+        <img src="${c.image}" alt="" loading="lazy">
         <span class="tile__label"><span class="heading" style="font-size:var(--fs-md)">${esc(c.title)}</span><span class="tile__count">${note}</span></span>
       </a>`;
     }
@@ -546,7 +546,7 @@ function initShop() {
     </a>`;
   }).join("");
   const all = $("[data-shop-count]");
-  if (all) all.textContent = PRODUCTS.length;
+  if (all) all.textContent = Math.floor(PRODUCTS.length / 100) * 100;
 }
 
 function initCollection() {

@@ -25,9 +25,9 @@
       "blocks": {
         "health": { "type": "collection", "settings": { "collection": "health", "title": "Health", "fallback_image": "store-interior-sm.jpg" } },
         "wellness": { "type": "collection", "settings": { "collection": "wellness", "title": "Wellness", "fallback_image": "routine-shelf-sm.jpg" } },
-        "home": { "type": "collection", "settings": { "collection": "home", "title": "Home", "fallback_image": "store-interior-sm.jpg" } },
-        "snacks": { "type": "collection", "settings": { "collection": "snacks", "title": "Snacks", "fallback_image": "none" } },
-        "supplements": { "type": "collection", "settings": { "collection": "supplements", "title": "Supplements", "fallback_image": "none" } },
+        "home": { "type": "collection", "settings": { "collection": "home", "title": "Home", "fallback_image": "tile-home.jpg" } },
+        "snacks": { "type": "collection", "settings": { "collection": "snacks", "title": "Snacks", "fallback_image": "tile-snacks.jpg" } },
+        "supplements": { "type": "collection", "settings": { "collection": "supplements", "title": "Supplements", "fallback_image": "tile-supplements.jpg" } },
         "sale": { "type": "collection", "settings": { "collection": "sale", "title": "Sale", "fallback_image": "none", "tone": "forest" } }
       },
       "block_order": ["health", "wellness", "home", "snacks", "supplements", "sale"]

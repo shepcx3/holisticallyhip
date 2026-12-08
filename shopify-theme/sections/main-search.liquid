@@ -27,7 +27,7 @@
                 {% render 'article-card', article: item %}
               {%- else -%}
                 <a class="post" href="{{ item.url }}">
-                  <div class="post__media"><div class="card__ph"><img src="{{ 'leaf-dark.png' | asset_url }}" alt="" width="111" height="105"><span>{{ 'search.page' | t }}</span></div></div>
+                  <div class="post__media"><img src="{{ 'store-interior-sm.jpg' | asset_url }}" alt="" loading="lazy" width="640" height="848"></div>
                   <h3>{{ item.title | escape }}</h3>
                 </a>
             {%- endcase -%}

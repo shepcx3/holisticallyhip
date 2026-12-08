@@ -63,7 +63,22 @@ python3 tools/build_products.py
 - Free-shipping threshold, local delivery area and the return policy.
 - The About copy, which is a draft written from public information.
 - Services, events and blog posts. Those sections use placeholders.
-- More photography. Snacks, Supplements and Sale have no category images yet.
+- More photography. The Home, Snacks and Supplements tiles and three blog posts use stand-in photos (below). Sale is a plain green tile.
+
+## Stand-in photos
+
+These fill spots that had no photo, so the site looks finished. Swap them for the shop's own photos when there are some. The same files are bundled in `shopify-theme/assets/`, where the theme uses them only until a collection or blog post has its own image.
+
+| File | Used for | Source |
+| --- | --- | --- |
+| `assets/img/journal-salad.jpg` | Salad recipe post | Frame from the client's footage (`media-source/`), brightened |
+| `assets/img/journal-smoothie.jpg` | Smoothie recipe post | Frame from the client's footage, brightened |
+| `assets/img/tile-snacks.jpg` | Snacks tile | Frame from the client's footage, brightened |
+| `assets/img/journal-herbs.jpg` | Herbal tea guide post | Unsplash, photo `1563822249366-3efb23b8e0c9` |
+| `assets/img/tile-supplements.jpg` | Supplements tile | Unsplash, photo `1608571423902-eed4a5ad8108` |
+| `assets/img/tile-home.jpg` | Home tile | Unsplash, photo `1603905179139-db12ab535ca9` |
+
+Unsplash photos are free to use under the Unsplash licence. The three blog posts they sit on are sample posts, written to match the photos.
 
 ## Matching product pictures
 

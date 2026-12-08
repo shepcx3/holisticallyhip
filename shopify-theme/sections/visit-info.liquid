@@ -1,0 +1,84 @@
+{%- liquid
+  assign hours = settings.store_hours | newline_to_br | split: '<br />'
+  assign address_lines = settings.store_address | newline_to_br | split: '<br />'
+-%}
+{%- if section.settings.show_photos -%}
+  <section class="hero hero--plain" aria-label="{{ 'visit.photos' | t }}">
+    <div class="hero__media">
+      {%- if section.settings.image_1 != blank -%}
+        {{ section.settings.image_1 | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 760px) 50vw, 100vw' }}
+      {%- else -%}
+        <img src="{{ 'store-interior.jpg' | asset_url }}" alt="" width="1179" height="1563" style="object-position:50% 45%">
+      {%- endif -%}
+      {%- if section.settings.image_2 != blank -%}
+        {{ section.settings.image_2 | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '50vw' }}
+      {%- else -%}
+        <img src="{{ 'routine-shelf.jpg' | asset_url }}" alt="" loading="lazy" width="1179" height="1354">
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+<section class="section">
+  <div class="wrap info-grid">
+    <div>
+      <h2 class="title-sm">{{ 'visit.location' | t }}</h2>
+      <p style="margin:0">
+        {%- for line in address_lines -%}{%- assign l = line | strip -%}{% if l != blank %}{{ l | escape }}{% unless forloop.last %}<br>{% endunless %}{% endif %}{%- endfor -%}
+      </p>
+      {%- if settings.store_map_url != blank %}<a class="link" href="{{ settings.store_map_url }}" target="_blank" rel="noopener">{{ 'visit.directions' | t }}</a>{% endif %}
+    </div>
+    <div>
+      <h2 class="title-sm">{{ 'visit.hours' | t }}</h2>
+      <dl class="hours">
+        {%- for line in hours -%}
+          {%- assign parts = line | strip | split: '|' -%}
+          {%- if parts.size > 1 %}<dt>{{ parts[0] | strip | escape }}</dt><dd>{{ parts[1] | strip | escape }}</dd>{% endif -%}
+        {%- endfor -%}
+      </dl>
+      {%- if section.settings.hours_note != blank %}<p class="muted" style="margin:0;font-size:var(--fs-xs)">{{ section.settings.hours_note | escape }}</p>{% endif %}
+    </div>
+    <div>
+      <h2 class="title-sm">{{ 'visit.contact' | t }}</h2>
+      {%- if settings.store_phone != blank %}<a href="tel:{{ settings.store_phone | remove: ' ' | remove: '-' }}">{{ settings.store_phone | escape }}</a>{% endif %}
+      {%- if settings.store_email != blank %}<a href="mailto:{{ settings.store_email }}">{{ settings.store_email | escape }}</a>{% endif %}
+      {%- if settings.social_instagram != blank %}<a class="link" href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+    </div>
+  </div>
+</section>
+{%- if section.blocks.size > 0 -%}
+  <section class="section" style="padding-top:0">
+    <div class="wrap info-grid">
+      {%- for block in section.blocks -%}
+        <div id="{{ block.settings.anchor | handleize }}" {{ block.shopify_attributes }}>
+          <h2 class="title-sm">{{ block.settings.title | escape }}</h2>
+          <div class="muted rte">{{ block.settings.text }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Visit info",
+  "settings": [
+    { "type": "paragraph", "content": "Address, hours and phone come from Theme settings → Store info." },
+    { "type": "checkbox", "id": "show_photos", "label": "Show two photos", "default": true },
+    { "type": "image_picker", "id": "image_1", "label": "Photo 1" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo 2" },
+    { "type": "text", "id": "hours_note", "label": "Note under the hours", "default": "Holiday hours are posted on Instagram." }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Info box",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Local delivery" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We deliver in Kingston every day.</p>" },
+        { "type": "text", "id": "anchor", "label": "Link anchor", "info": "For example \"delivery\" makes /pages/visit#delivery jump here." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Visit info" }]
+}
+{% endschema %}

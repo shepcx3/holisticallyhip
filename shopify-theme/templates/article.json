@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-article", "settings": {} },
+    "products": { "type": "featured-collection", "settings": { "collection": "", "eyebrow": "From the shop", "heading": "Shop the shelves", "link_label": "Shop all", "limit": 8, "layout": "rail" } }
+  },
+  "order": ["main", "products"]
+}

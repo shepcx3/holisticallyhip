@@ -1,0 +1,178 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign is_shop_page = false
+  if request.page_type == 'collection' or request.page_type == 'product' or request.page_type == 'list-collections'
+    assign is_shop_page = true
+  endif
+-%}
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <div class="site-header__start">
+      <button class="icon-btn menu-toggle" type="button" aria-label="{{ 'header.open_menu' | t }}" aria-controls="menu-drawer" aria-expanded="false" data-open="menu-drawer">{% render 'icon', name: 'menu' %}</button>
+      <nav class="nav" aria-label="{{ 'header.main_nav' | t }}">
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign current = link.active
+            if link.child_active or link.current
+              assign current = true
+            endif
+            if link.links.size > 0 and is_shop_page
+              assign current = true
+            endif
+          -%}
+          {%- if link.links.size > 0 -%}
+            <div class="nav__item" data-mega>
+              <a class="nav__link" href="{{ link.url }}" aria-haspopup="true" aria-expanded="false" aria-controls="mega-{{ forloop.index }}"{% if current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              <div class="mega" id="mega-{{ forloop.index }}">
+                <div class="wrap mega__inner">
+                  <div>
+                    <p class="eyebrow muted mega__title">{{ section.settings.mega_heading | escape }}</p>
+                    <ul class="mega__list">
+                      {%- for child in link.links -%}
+                        <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                      {%- endfor -%}
+                      <li><a href="{{ link.url }}">{{ 'header.shop_all' | t }}</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    {%- if section.settings.mega_menu_secondary != blank -%}
+                      <p class="eyebrow muted mega__title">{{ section.settings.mega_menu_secondary.title | escape }}</p>
+                      <ul class="mega__list">
+                        {%- for child in section.settings.mega_menu_secondary.links -%}
+                          <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                  <div class="mega__features">
+                    {%- for i in (1..2) -%}
+                      {%- liquid
+                        assign img_key = 'promo_image_' | append: i
+                        assign label_key = 'promo_label_' | append: i
+                        assign link_key = 'promo_link_' | append: i
+                        assign promo_image = section.settings[img_key]
+                        assign promo_label = section.settings[label_key]
+                        assign promo_link = section.settings[link_key]
+                      -%}
+                      {%- if promo_label != blank -%}
+                        <a class="mega__card" href="{{ promo_link | default: link.url }}">
+                          {%- if promo_image != blank -%}
+                            {{ promo_image | image_url: width: 640 | image_tag: loading: 'lazy', widths: '320, 480, 640', sizes: '20vw' }}
+                          {%- elsif i == 1 -%}
+                            <img src="{{ 'routine-deodorant-sm.jpg' | asset_url }}" alt="" loading="lazy" width="640" height="730">
+                          {%- else -%}
+                            <img src="{{ 'store-interior-sm.jpg' | asset_url }}" alt="" loading="lazy" width="640" height="848">
+                          {%- endif -%}
+                          <span class="title-sm">{{ promo_label | escape }}</span>
+                        </a>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {%- else -%}
+            <div class="nav__item"><a class="nav__link" href="{{ link.url }}"{% if current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    <a class="site-header__logo" href="{{ routes.root_url }}" aria-label="{{ 'header.home_label' | t: shop: shop.name }}">
+      <img src="{{ 'wordmark-dark.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1071" height="113">
+    </a>
+
+    <div class="header-tools">
+      <button class="icon-btn" type="button" aria-label="{{ 'header.search' | t }}" aria-controls="search-panel" aria-expanded="false" data-open="search-panel">{% render 'icon', name: 'search' %}</button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn hide-mobile" href="{{ routes.account_url }}" aria-label="{{ 'header.account' | t }}">{% render 'icon', name: 'account' %}</a>
+      {%- endif -%}
+      <a class="icon-btn" href="{{ routes.cart_url }}" aria-controls="cart-drawer" aria-expanded="false" data-open="cart-drawer" data-cart-button
+        data-label-template="{{ 'header.cart_label' | t: items: '[count]' | escape }}"
+        aria-label="{{ 'header.cart_label' | t: items: cart.item_count | escape }}">
+        {%- render 'icon', name: 'bag' -%}
+        <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <aside class="drawer drawer--left" id="menu-drawer" aria-label="{{ 'header.menu' | t }}" aria-hidden="true">
+    <div class="drawer__head">
+      <img src="{{ 'wordmark-dark.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1071" height="113" style="height:16px;width:auto">
+      <button class="icon-btn" type="button" aria-label="{{ 'header.close_menu' | t }}" data-close>{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <ul class="mobile-nav">
+        {%- for link in menu.links -%}
+          {%- if link.links.size > 0 -%}
+            <li>
+              <details{% if forloop.first %} open{% endif %}>
+                <summary>{{ link.title | escape }}</summary>
+                <ul>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                  {%- endfor -%}
+                  <li><a href="{{ link.url }}">{{ 'header.shop_all' | t }}</a></li>
+                </ul>
+              </details>
+            </li>
+          {%- else -%}
+            <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a></li>
+        {%- endif -%}
+      </ul>
+      <div class="mobile-meta">
+        {%- assign address_lines = settings.store_address | newline_to_br | split: '<br />' -%}
+        <span>{{ address_lines | join: ', ' | strip_newlines }}</span>
+        {%- if settings.store_phone != blank %}<a href="tel:{{ settings.store_phone | remove: ' ' | remove: '-' }}">{{ settings.store_phone }}</a>{% endif %}
+      </div>
+    </div>
+  </aside>
+
+  <div class="search-panel" id="search-panel" role="dialog" aria-label="{{ 'header.search' | t }}" aria-hidden="true">
+    <div class="wrap">
+      <form action="{{ routes.search_url }}" method="get" role="search">
+        <label class="visually-hidden" for="site-search">{{ 'header.search_label' | t }}</label>
+        <input id="site-search" type="search" name="q" placeholder="{{ 'header.search_placeholder' | t }}" autocomplete="off">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="icon-btn" type="submit" aria-label="{{ 'header.search' | t }}">{% render 'icon', name: 'search' %}</button>
+        <button class="icon-btn" type="button" aria-label="{{ 'header.close_search' | t }}" data-close>{% render 'icon', name: 'close' %}</button>
+      </form>
+      {%- assign popular = section.settings.popular_searches | split: ',' -%}
+      {%- if popular.size > 0 -%}
+        <div class="search-panel__hints">
+          <span class="eyebrow muted">{{ 'header.popular' | t }}</span>
+          {%- for term in popular -%}
+            {%- assign search_term = term | strip -%}
+            <a class="link" href="{{ routes.search_url }}?q={{ search_term | url_encode }}">{{ search_term | escape }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "A menu item with sub-items (like Shop) opens as a mega menu." },
+    { "type": "header", "content": "Mega menu" },
+    { "type": "text", "id": "mega_heading", "label": "Heading above the sub-items", "default": "Shop by category" },
+    { "type": "link_list", "id": "mega_menu_secondary", "label": "Second column menu", "info": "Optional. The menu's title is used as the column heading." },
+    { "type": "image_picker", "id": "promo_image_1", "label": "Feature 1 image" },
+    { "type": "text", "id": "promo_label_1", "label": "Feature 1 label", "default": "Natural deodorant" },
+    { "type": "url", "id": "promo_link_1", "label": "Feature 1 link" },
+    { "type": "image_picker", "id": "promo_image_2", "label": "Feature 2 image" },
+    { "type": "text", "id": "promo_label_2", "label": "Feature 2 label", "default": "Visit the shop" },
+    { "type": "url", "id": "promo_link_2", "label": "Feature 2 link" },
+    { "type": "header", "content": "Search" },
+    { "type": "text", "id": "popular_searches", "label": "Popular searches", "default": "Magnesium, Deodorant, Mushrooms, Sleep", "info": "Separate with commas." }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

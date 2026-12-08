@@ -43,7 +43,7 @@
     box.className = "intro__piece intro__letter";
     Object.assign(box.style, { left: pct(x, W), top: pct(TEXT.y, H), width: pct(w, W), height: pct(TEXT.h, H) });
     const img = new Image();
-    img.src = "assets/img/wordmark-text-dark.png";
+    img.src = intro.dataset.textSrc || "assets/img/wordmark-text-dark.png";
     img.alt = "";
     Object.assign(img.style, { width: pct(W, w), left: pct(-x, w), top: pct(-TEXT.y, TEXT.h) });
     box.append(img);
@@ -52,7 +52,7 @@
   });
 
   const leaf = new Image();
-  leaf.src = "assets/img/leaf-dark.png";
+  leaf.src = intro.dataset.leafSrc || "assets/img/leaf-dark.png";
   leaf.alt = "";
   leaf.className = "intro__piece intro__leaf";
   Object.assign(leaf.style, { left: pct(LEAF.x, W), top: pct(LEAF.y, H), width: pct(LEAF.w, W), height: pct(LEAF.h, H) });

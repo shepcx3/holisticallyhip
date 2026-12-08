@@ -1,0 +1,36 @@
+{%- paginate blog.articles by 12 -%}
+  <header class="wrap page-head">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span><span>{{ blog.title | escape }}</span></nav>
+    <h1 class="display">{{ blog.title | escape }}</h1>
+    {%- if section.settings.intro != blank %}<p class="lede muted">{{ section.settings.intro | escape }}</p>{% endif %}
+  </header>
+  {%- if blog.all_tags.size > 0 -%}
+    <nav class="wrap" aria-label="{{ 'blog.topics' | t }}">
+      <ul class="subnav">
+        <li><a class="chip" href="{{ blog.url }}"{% if current_tags == blank %} aria-current="page"{% endif %}>{{ 'blog.all' | t }}</a></li>
+        {%- for tag in blog.all_tags -%}
+          <li><a class="chip" href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ tag | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+  <section class="wrap" style="padding-bottom:var(--section)">
+    <div class="posts">
+      {%- for article in blog.articles -%}
+        {% render 'article-card', article: article %}
+      {%- else -%}
+        <p class="muted">{{ 'blog.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    { "type": "text", "id": "intro", "label": "Line under the title", "default": "Guides, recipes and notes from the shop." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{%- comment -%} Usage: {% render 'icon', name: 'search' %} {%- endcomment -%}
+{%- case name -%}
+  {%- when 'menu' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+  {%- when 'search' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  {%- when 'account' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.3-3.7 4.1-5.5 7.5-5.5s6.2 1.8 7.5 5.5"/></svg>
+  {%- when 'bag' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12.5H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+  {%- when 'close' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg>
+  {%- when 'filter' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h11M18 7h3M3 17h3M10 17h11"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+  {%- when 'pause' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-icon="pause"><path d="M9 6v12M15 6v12"/></svg>
+  {%- when 'play' -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-icon="play" hidden><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+{%- endcase -%}

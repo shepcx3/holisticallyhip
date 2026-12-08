@@ -1,0 +1,41 @@
+{%- comment -%}
+  Usage: {% render 'product-card', product: product %}
+  Optional: sizes (string) for the responsive image, eager (boolean) for above-the-fold cards.
+{%- endcomment -%}
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign sizes = sizes | default: '(min-width: 1200px) 25vw, (min-width: 760px) 33vw, 50vw'
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+  assign badge = ''
+  if product.available == false
+    assign badge = 'products.sold_out' | t
+  elsif product.compare_at_price > product.price
+    assign badge = 'products.sale' | t
+  endif
+  assign image_alt = product.featured_media.alt | default: product.title | escape
+-%}
+<article class="card">
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: loading, widths: '300, 450, 600, 900', sizes: sizes, alt: image_alt }}
+    {%- else -%}
+      <div class="card__ph"><img src="{{ 'leaf-dark.png' | asset_url }}" alt="" width="111" height="105"><span>{{ product.vendor | escape }}</span></div>
+    {%- endif -%}
+    {%- if badge != blank %}<span class="card__badge">{{ badge }}</span>{% endif -%}
+  </a>
+  {%- if product.available -%}
+    {%- if product.has_only_default_variant -%}
+      <button class="btn btn--light card__quick" type="button" data-quick-add="{{ variant.id }}">{{ 'products.quick_add' | t }}</button>
+    {%- else -%}
+      <a class="btn btn--light card__quick" href="{{ product.url }}">{{ 'products.choose_options' | t }}</a>
+    {%- endif -%}
+  {%- endif -%}
+  <div class="card__info">
+    {%- if settings.show_vendor and product.vendor != blank %}<span class="card__brand">{{ product.vendor | escape }}</span>{% endif %}
+    <a class="card__name" href="{{ product.url }}">{{ product.title | escape }}</a>
+    <span class="card__price">{% render 'price', product: product %}</span>
+  </div>
+</article>

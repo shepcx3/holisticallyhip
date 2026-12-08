@@ -1,0 +1,32 @@
+{%- comment -%} The list of items in the bag. Used by the cart drawer and the cart page. {%- endcomment -%}
+<ul class="cart-lines" data-cart-lines>
+  {%- for item in cart.items -%}
+    <li class="cart-line">
+      <a class="cart-line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}
+          {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+        {%- else -%}
+          <div class="card__ph"><img src="{{ 'leaf-dark.png' | asset_url }}" alt="" width="111" height="105"></div>
+        {%- endif -%}
+      </a>
+      <div class="cart-line__info">
+        {%- if item.vendor != blank %}<span class="card__brand">{{ item.vendor | escape }}</span>{% endif %}
+        <a class="card__name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+        {%- unless item.product.has_only_default_variant %}<span class="muted">{{ item.variant.title | escape }}</span>{% endunless %}
+        {%- for discount in item.line_level_discount_allocations %}<span class="is-sale">{{ discount.discount_application.title | escape }} (−{{ discount.amount | money }})</span>{% endfor %}
+        <div class="cart-line__row">
+          <div class="qty qty--sm">
+            <button type="button" data-line-change data-line="{{ forloop.index }}" data-quantity="{{ item.quantity | minus: 1 }}" aria-label="{{ 'cart.decrease' | t: title: item.product.title | escape }}">−</button>
+            <span aria-label="{{ 'cart.quantity' | t }}">{{ item.quantity }}</span>
+            <button type="button" data-line-change data-line="{{ forloop.index }}" data-quantity="{{ item.quantity | plus: 1 }}" aria-label="{{ 'cart.increase' | t: title: item.product.title | escape }}">+</button>
+          </div>
+          <span class="cart-line__price">
+            {%- if item.original_line_price > item.final_line_price %}<s class="muted">{{ item.original_line_price | money }}</s> {% endif -%}
+            {{ item.final_line_price | money }}
+          </span>
+        </div>
+        <a class="cart-line__remove" href="{{ item.url_to_remove }}" data-line-change data-line="{{ forloop.index }}" data-quantity="0">{{ 'cart.remove' | t }}</a>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

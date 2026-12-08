@@ -1,0 +1,44 @@
+{%- paginate search.results by 24 -%}
+  <header class="wrap page-head">
+    <h1 class="display">{{ 'search.title' | t }}</h1>
+    <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="search-page-input">{{ 'header.search_label' | t }}</label>
+      <div class="field">
+        <input id="search-page-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'header.search_placeholder' | t }}">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit">{{ 'header.search' | t }}</button>
+      </div>
+    </form>
+    {%- if search.performed -%}
+      <p class="toolbar__count">{{ 'search.results' | t: count: search.results_count, terms: search.terms }}</p>
+    {%- endif -%}
+  </header>
+  {%- if search.performed -%}
+    <section class="wrap" style="padding-bottom:var(--section)">
+      {%- if search.results_count == 0 -%}
+        <div class="empty-state"><p class="heading" style="font-size:var(--fs-md)">{{ 'search.none' | t }}</p></div>
+      {%- else -%}
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            {%- case item.object_type -%}
+              {%- when 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- when 'article' -%}
+                {% render 'article-card', article: item %}
+              {%- else -%}
+                <a class="post" href="{{ item.url }}">
+                  <div class="post__media"><div class="card__ph"><img src="{{ 'leaf-dark.png' | asset_url }}" alt="" width="111" height="105"><span>{{ 'search.page' | t }}</span></div></div>
+                  <h3>{{ item.title | escape }}</h3>
+                </a>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {% render 'pagination', paginate: paginate %}
+    </section>
+  {%- endif -%}
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Search results", "settings": [] }
+{% endschema %}

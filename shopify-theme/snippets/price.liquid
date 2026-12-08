@@ -1,0 +1,22 @@
+{%- comment -%}
+  Usage: {% render 'price', product: product %} or {% render 'price', product: product, variant: variant %}
+  With a variant, shows that variant's price. Without one, shows "From" when prices vary.
+{%- endcomment -%}
+{%- liquid
+  if variant
+    assign amount = variant.price
+    assign compare = variant.compare_at_price
+    assign varies = false
+  else
+    assign amount = product.price
+    assign compare = product.compare_at_price
+    assign varies = product.price_varies
+  endif
+  assign on_sale = false
+  if compare > amount
+    assign on_sale = true
+  endif
+-%}
+{%- if varies -%}<span class="muted">{{ 'products.from' | t }}</span> {% endif -%}
+<span{% if on_sale %} class="is-sale"{% endif %}>{{ amount | money }}</span>
+{%- if on_sale %} <s><span class="visually-hidden">{{ 'products.regular_price' | t }}</span>{{ compare | money }}</s>{% endif -%}

@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": { "layout": "split", "intro": "Book a service or join us in the shop for a workshop.", "eyebrow": "Services" }
+    },
+    "events": { "type": "events", "settings": {} }
+  },
+  "order": ["main", "events"]
+}

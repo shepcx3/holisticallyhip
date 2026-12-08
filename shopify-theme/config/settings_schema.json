@@ -1,0 +1,56 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Holistically Hip",
+    "theme_version": "0.1.0",
+    "theme_author": "Holistically Hip",
+    "theme_documentation_url": "https://holisticallyhip.ca",
+    "theme_support_url": "https://holisticallyhip.ca"
+  },
+  {
+    "name": "Store info",
+    "settings": [
+      { "type": "paragraph", "content": "Used in the footer, the menu drawer and the Visit page." },
+      { "type": "textarea", "id": "store_address", "label": "Address", "default": "233 Princess Street\nKingston, ON K7L 1B3" },
+      { "type": "textarea", "id": "store_hours", "label": "Hours", "default": "Mon – Sat | 10am – 6pm\nSunday | 11am – 5pm", "info": "One line per row: days | hours" },
+      { "type": "text", "id": "store_phone", "label": "Phone", "default": "613-766-4443" },
+      { "type": "text", "id": "store_email", "label": "Email" },
+      { "type": "url", "id": "store_map_url", "label": "Directions link", "default": "https://www.google.com/maps/search/?api=1&query=233+Princess+Street+Kingston+ON" },
+      { "type": "range", "id": "free_shipping_threshold", "label": "Free shipping from", "min": 0, "max": 300, "step": 5, "unit": "$", "default": 100, "info": "Shows progress in the bag. Set to 0 to hide. Match this to your shipping rates." }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram", "default": "https://www.instagram.com/holisticallyhipygk/" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" }
+    ]
+  },
+  {
+    "name": "Home page intro",
+    "settings": [
+      { "type": "select", "id": "intro_mode", "label": "Logo animation", "default": "once", "options": [
+        { "value": "once", "label": "Once per visit" },
+        { "value": "always", "label": "Every time the home page loads" },
+        { "value": "off", "label": "Off" }
+      ], "info": "The leaf slides through the wordmark, then the logo drops into the header. Never plays in the theme editor." }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      { "type": "checkbox", "id": "show_vendor", "label": "Show brand", "default": true },
+      { "type": "select", "id": "product_image_fit", "label": "Image fit", "default": "contain", "options": [
+        { "value": "contain", "label": "Show the whole image" },
+        { "value": "cover", "label": "Fill the frame (crops)" }
+      ], "info": "\"Show the whole image\" suits product photos on white backgrounds." },
+      { "type": "color", "id": "product_image_bg", "label": "Background behind product images", "default": "#ffffff" }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Leave empty to use the leaf." }
+    ]
+  }
+]

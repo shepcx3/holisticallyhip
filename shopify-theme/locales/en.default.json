@@ -1,0 +1,134 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "announcements": "Store announcements",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "not_found": "Page not found",
+    "not_found_text": "The page you were looking for has moved or doesn't exist."
+  },
+  "header": {
+    "main_nav": "Main",
+    "menu": "Menu",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "home_label": "{{ shop }}, home",
+    "search": "Search",
+    "search_label": "Search products",
+    "search_placeholder": "Search products, brands, rituals",
+    "close_search": "Close search",
+    "popular": "Popular",
+    "account": "Account",
+    "cart_label": "Bag, {{ items }} items",
+    "shop_all": "Shop all"
+  },
+  "hero": {
+    "pause": "Pause background video",
+    "play": "Play background video"
+  },
+  "collections": {
+    "shop": "Shop",
+    "categories": "Shop categories",
+    "filter": "Filter",
+    "close_filters": "Close filters",
+    "apply": "Show results",
+    "clear_all": "Clear all",
+    "remove": "Remove filter",
+    "active_filters": "Active filters",
+    "sort": "Sort products",
+    "from": "From",
+    "to": "To",
+    "empty": "No products match these filters",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  },
+  "products": {
+    "from": "From",
+    "regular_price": "Regular price",
+    "sale": "Sale",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "add_to_bag": "Add to bag",
+    "quick_add": "Quick add",
+    "choose_options": "Choose options",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "details": "Details",
+    "ingredients": "Ingredients",
+    "directions": "How to use",
+    "shipping": "Shipping & returns",
+    "tax_note": "Taxes calculated at checkout.",
+    "placeholder": "Product",
+    "placeholder_brand": "Brand",
+    "placeholder_name": "Choose a collection in the theme editor"
+  },
+  "cart": {
+    "title": "Your bag",
+    "title_count": "Your bag ({{ items }})",
+    "close": "Close bag",
+    "empty": "Your bag is empty",
+    "start_shopping": "Start shopping",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping calculated at checkout.",
+    "checkout": "Check out",
+    "view_bag": "View bag",
+    "note": "Order note",
+    "quantity": "Quantity",
+    "decrease": "Remove one {{ title }}",
+    "increase": "Add one {{ title }}",
+    "remove": "Remove",
+    "added": "Added to your bag",
+    "error": "Something went wrong. Please try again.",
+    "shipping_remaining": "You're {{ amount }} away from free shipping.",
+    "shipping_unlocked": "Your order ships free."
+  },
+  "newsletter": {
+    "email": "Email address",
+    "submit": "Sign up",
+    "note": "Unsubscribe anytime.",
+    "success": "Thanks for signing up."
+  },
+  "footer": {
+    "shop": "Shop",
+    "visit": "Visit",
+    "prices_in": "Prices in {{ currency }}"
+  },
+  "blog": {
+    "all": "All",
+    "topics": "Topics",
+    "journal": "Journal",
+    "empty": "No posts yet.",
+    "back": "Back to {{ blog }}",
+    "placeholder": "Blog photo",
+    "placeholder_title": "Choose a blog in the theme editor"
+  },
+  "search": {
+    "title": "Search",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "none": "Nothing found. Try another word.",
+    "page": "Page"
+  },
+  "visit": {
+    "photos": "Shop photos",
+    "location": "Location",
+    "hours": "Hours",
+    "contact": "Contact",
+    "directions": "Get directions"
+  },
+  "gift_card": {
+    "title": "Your {{ value }} gift card",
+    "balance": "Balance:",
+    "code": "Gift card code",
+    "expired": "This gift card is no longer valid.",
+    "shop": "Start shopping",
+    "print": "Print"
+  }
+}

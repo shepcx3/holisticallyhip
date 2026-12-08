@@ -1,0 +1,21 @@
+<article class="article">
+  <header class="wrap page-head">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span><a href="{{ blog.url }}">{{ blog.title | escape }}</a></nav>
+    <h1 class="display article__title">{{ article.title | escape }}</h1>
+    <p class="eyebrow muted">{{ article.published_at | time_tag: format: 'date' }}{% if article.tags.size > 0 %} · {{ article.tags | join: ', ' | escape }}{% endif %}</p>
+  </header>
+  {%- if article.image -%}
+    <div class="wrap article__image">
+      {%- assign article_alt = article.image.alt | default: article.title | escape -%}
+      {{ article.image | image_url: width: 2000 | image_tag: widths: '800, 1200, 1600, 2000', sizes: '(min-width: 1200px) 1100px, 100vw', alt: article_alt }}
+    </div>
+  {%- endif -%}
+  <div class="wrap page-body">
+    <div class="prose rte">{{ article.content }}</div>
+    <a class="link" href="{{ blog.url }}">{{ 'blog.back' | t: blog: blog.title }}</a>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

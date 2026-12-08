@@ -1,0 +1,31 @@
+{%- liquid
+  assign rail_links = blank
+  for link in section.settings.menu.links
+    if link.links.size > 0
+      assign rail_links = link.links
+      break
+    endif
+  endfor
+  if rail_links == blank
+    assign rail_links = section.settings.menu.links
+  endif
+-%}
+{%- if rail_links.size > 0 -%}
+  <nav class="cat-rail" aria-label="{{ 'collections.categories' | t }}">
+    <ul class="wrap cat-rail__list">
+      {%- for link in rail_links -%}
+        <li><a class="link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Category links",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Shows the sub-items of the first menu item that has them (Shop)." }
+  ],
+  "presets": [{ "name": "Category links" }]
+}
+{% endschema %}

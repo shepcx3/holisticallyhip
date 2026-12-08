@@ -1,0 +1,102 @@
+{%- comment -%}
+  Full-screen looping video with a still behind it. The still shows first and stays
+  for visitors with reduced motion or data saver on. Uploaded videos come from
+  Shopify Files, which makes several sizes; without one, the bundled files are used.
+{%- endcomment -%}
+{%- liquid
+  assign v = section.settings.video
+  assign mv = section.settings.mobile_video
+
+  if v != blank
+    assign mp4s = v.sources | where: 'mime_type', 'video/mp4' | sort: 'width'
+    assign hd_src = mp4s | last
+    assign desktop_src = hd_src
+    for s in mp4s
+      if s.width <= 1920
+        assign desktop_src = s
+      endif
+    endfor
+    assign hd_mp4 = hd_src.url
+    assign desktop_mp4 = desktop_src.url
+    assign hd_webm = ''
+    assign desktop_webm = ''
+  else
+    assign hd_mp4 = 'hero-desktop-hd.mp4' | asset_url
+    assign hd_webm = 'hero-desktop-hd.webm' | asset_url
+    assign desktop_mp4 = 'hero-desktop.mp4' | asset_url
+    assign desktop_webm = 'hero-desktop.webm' | asset_url
+  endif
+
+  if mv != blank
+    assign mmp4s = mv.sources | where: 'mime_type', 'video/mp4' | sort: 'width'
+    assign mobile_src = mmp4s | first
+    for s in mmp4s
+      if s.width <= 1080
+        assign mobile_src = s
+      endif
+    endfor
+    assign mobile_mp4 = mobile_src.url
+    assign mobile_webm = ''
+  elsif v != blank
+    assign mobile_mp4 = desktop_mp4
+    assign mobile_webm = ''
+  else
+    assign mobile_mp4 = 'hero-mobile.mp4' | asset_url
+    assign mobile_webm = 'hero-mobile.webm' | asset_url
+  endif
+
+  assign poster = section.settings.poster | default: v.preview_image
+  assign mobile_poster = section.settings.mobile_poster | default: mv.preview_image | default: poster
+-%}
+<section class="hero hero--video" aria-label="{{ section.settings.heading | escape }}">
+  <div class="hero__stage">
+    <picture class="hero__poster">
+      {%- if mobile_poster != blank -%}
+        <source media="(max-width: 759px)" srcset="{{ mobile_poster | image_url: width: 750 }} 750w, {{ mobile_poster | image_url: width: 1100 }} 1100w" sizes="100vw">
+      {%- elsif poster == blank -%}
+        <source media="(max-width: 759px)" srcset="{{ 'hero-mobile.jpg' | asset_url }}">
+      {%- endif -%}
+      {%- if poster != blank -%}
+        {{ poster | image_url: width: 2560 | image_tag: widths: '960, 1440, 1920, 2560', sizes: '100vw', fetchpriority: 'high', alt: '' }}
+      {%- else -%}
+        <img src="{{ 'hero-desktop.jpg' | asset_url }}" alt="" width="2560" height="1134" fetchpriority="high">
+      {%- endif -%}
+    </picture>
+    <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-hero-video
+      data-hd-mp4="{{ hd_mp4 }}" data-hd-webm="{{ hd_webm }}"
+      data-desktop-mp4="{{ desktop_mp4 }}" data-desktop-webm="{{ desktop_webm }}"
+      data-mobile-mp4="{{ mobile_mp4 }}" data-mobile-webm="{{ mobile_webm }}"></video>
+  </div>
+  <button class="hero__toggle" type="button" aria-label="{{ 'hero.pause' | t }}" aria-pressed="false" data-hero-toggle hidden
+    data-pause-label="{{ 'hero.pause' | t }}" data-play-label="{{ 'hero.play' | t }}">
+    {%- render 'icon', name: 'pause' -%}
+    {%- render 'icon', name: 'play' -%}
+  </button>
+  <div class="hero__copy wrap">
+    {%- if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+    {%- if section.settings.heading != blank %}<h1 class="display">{{ section.settings.heading | escape }}</h1>{% endif %}
+    <div class="hero__ctas">
+      {%- if section.settings.button_label != blank %}<a class="btn btn--light" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>{% endif %}
+      {%- if section.settings.link_label != blank %}<a class="link" href="{{ section.settings.link_url | default: '#' }}">{{ section.settings.link_label | escape }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video hero",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Video (wide)", "info": "Leave empty to use the video bundled with the theme. Upload a short, silent loop." },
+    { "type": "video", "id": "mobile_video", "label": "Video for phones (optional)", "info": "A 4:5 or 9:16 version. Without one, phones show a crop of the wide video." },
+    { "type": "image_picker", "id": "poster", "label": "Still image (wide)", "info": "Shows while the video loads. Defaults to the video's first frame." },
+    { "type": "image_picker", "id": "mobile_poster", "label": "Still image for phones" },
+    { "type": "text", "id": "eyebrow", "label": "Small text", "default": "233 Princess Street · Kingston" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Wellness, made simple" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop all" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "link_label", "label": "Second link label", "default": "Visit the shop" },
+    { "type": "url", "id": "link_url", "label": "Second link" }
+  ],
+  "presets": [{ "name": "Video hero" }]
+}
+{% endschema %}

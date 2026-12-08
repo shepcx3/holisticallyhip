@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>
+    {{- page_title -}}
+    {%- if current_tags %} – {{ current_tags | join: ', ' }}{% endif -%}
+    {%- if current_page != 1 %} – Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} | {{ shop.name }}{% endunless -%}
+  </title>
+  {%- if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- render 'meta-tags' %}
+
+  {%- if settings.favicon != blank %}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+  {%- else %}
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+    <link rel="icon" href="{{ 'favicon-32.png' | asset_url }}" type="image/png" sizes="32x32">
+  {%- endif %}
+  <link rel="apple-touch-icon" href="{{ 'apple-touch-icon.png' | asset_url }}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&display=swap">
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  {%- if settings.product_image_fit == 'contain' %}
+    <style>:root { --card-bg: {{ settings.product_image_bg }}; --card-fit: contain; --card-pad: 8%; }</style>
+  {%- endif %}
+
+  <script>
+    window.theme = {
+      routes: {
+        root: {{ routes.root_url | json }},
+        cartAdd: {{ routes.cart_add_url | json }},
+        cartChange: {{ routes.cart_change_url | json }},
+        cart: {{ routes.cart_url | json }}
+      },
+      currency: {{ cart.currency.iso_code | json }},
+      strings: {
+        addToBag: {{ 'products.add_to_bag' | t | json }},
+        soldOut: {{ 'products.sold_out' | t | json }},
+        unavailable: {{ 'products.unavailable' | t | json }},
+        added: {{ 'cart.added' | t | json }},
+        error: {{ 'cart.error' | t | json }}
+      }
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+  {%- assign play_intro = false -%}
+  {%- if template.name == 'index' and settings.intro_mode != 'off' -%}
+    {%- unless request.design_mode -%}{%- assign play_intro = true -%}{%- endunless -%}
+  {%- endif -%}
+  {%- if play_intro %}
+    <script src="{{ 'intro.js' | asset_url }}" defer></script>
+    <script>
+      (function () {
+        if (!(window.Element && Element.prototype.animate)) return;
+        if ({{ settings.intro_mode | json }} === "once") {
+          try {
+            if (sessionStorage.getItem("hh-intro")) return;
+            sessionStorage.setItem("hh-intro", "1");
+          } catch (e) {}
+        }
+        document.documentElement.classList.add("intro-on");
+      })();
+    </script>
+  {%- endif %}
+
+  {{ content_for_header }}
+</head>
+<body class="template-{{ template.name }}">
+  <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
+
+  {%- if play_intro %}
+    <div class="intro" id="intro" aria-hidden="true"
+      data-text-src="{{ 'wordmark-text-dark.png' | asset_url }}"
+      data-leaf-src="{{ 'leaf-dark.png' | asset_url }}">
+      <div class="intro__bg"></div>
+      <div class="intro__logo" data-intro-logo></div>
+    </div>
+  {%- endif %}
+
+  {% sections 'header-group' %}
+
+  <main id="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% section 'cart-drawer' %}
+  <div class="scrim" data-scrim></div>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

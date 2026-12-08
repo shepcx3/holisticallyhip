@@ -31,6 +31,8 @@ Open `index.html` in a browser. There is no build step and no dependencies. Font
 
 ## Moving to Shopify
 
+The Shopify theme is in [`shopify-theme/`](shopify-theme/README.md). It uses the same design and reads the store's real products, so nothing needs re-adding. Its README covers installing it as an unpublished preview and the set-up steps in Shopify admin.
+
 | Prototype | Shopify |
 | --- | --- |
 | `STORE` | Theme settings |

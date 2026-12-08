@@ -1,0 +1,26 @@
+{
+  "current": {
+    "store_address": "233 Princess Street\nKingston, ON K7L 1B3",
+    "store_hours": "Mon – Sat | 10am – 6pm\nSunday | 11am – 5pm",
+    "store_phone": "613-766-4443",
+    "free_shipping_threshold": 100,
+    "social_instagram": "https://www.instagram.com/holisticallyhipygk/",
+    "intro_mode": "once",
+    "show_vendor": true,
+    "product_image_fit": "contain",
+    "product_image_bg": "#ffffff"
+  },
+  "presets": {
+    "Default": {
+      "store_address": "233 Princess Street\nKingston, ON K7L 1B3",
+      "store_hours": "Mon – Sat | 10am – 6pm\nSunday | 11am – 5pm",
+      "store_phone": "613-766-4443",
+      "free_shipping_threshold": 100,
+      "social_instagram": "https://www.instagram.com/holisticallyhipygk/",
+      "intro_mode": "once",
+      "show_vendor": true,
+      "product_image_fit": "contain",
+      "product_image_bg": "#ffffff"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<section class="wrap page-head" style="padding-bottom:var(--section)">
+  <p class="eyebrow muted">404</p>
+  <h1 class="display">{{ 'general.not_found' | t }}</h1>
+  <p class="lede muted">{{ 'general.not_found_text' | t }}</p>
+  <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'cart.start_shopping' | t }}</a>
+</section>
+
+{% schema %}
+{ "name": "Page not found", "settings": [] }
+{% endschema %}

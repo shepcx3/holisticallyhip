@@ -1,0 +1,123 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign crumb_collection = collection
+  if crumb_collection == blank
+    assign crumb_collection = product.collections | where: 'handle', section.settings.crumb_fallback | first
+  endif
+  if crumb_collection == blank
+    assign crumb_collection = product.collections.first
+  endif
+  assign ingredients = product.metafields.custom.ingredients
+  assign directions = product.metafields.custom.directions
+-%}
+<div class="wrap" data-product-form>
+  <nav class="crumbs crumbs--start" aria-label="{{ 'general.breadcrumb' | t }}">
+    <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+    {%- if crumb_collection -%}<span>/</span><a href="{{ crumb_collection.url }}">{{ crumb_collection.title | escape }}</a>{%- endif -%}
+  </nav>
+  <div class="pdp">
+    <div class="pdp__gallery{% if product.media.size <= 1 %} pdp__gallery--single{% endif %}">
+      {%- for media in product.media -%}
+        <div data-media-id="{{ media.id }}">
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {%- liquid
+                assign loading = 'lazy'
+                if forloop.first
+                  assign loading = 'eager'
+                endif
+                assign media_alt = media.alt | default: product.title | escape
+              -%}
+              {{ media | image_url: width: 1600 | image_tag: loading: loading, widths: '600, 900, 1200, 1600', sizes: '(min-width: 900px) 30vw, 100vw', alt: media_alt }}
+            {%- when 'video' -%}
+              {{ media | video_tag: controls: true, loop: true, muted: true, playsinline: true, image_size: '1200x' }}
+            {%- when 'external_video' -%}
+              {{ media | external_video_tag }}
+            {%- else -%}
+              {{ media | media_tag }}
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div><div class="card__ph"><img src="{{ 'leaf-dark.png' | asset_url }}" alt="" width="111" height="105"><span>{{ product.vendor | escape }}</span></div></div>
+      {%- endfor -%}
+    </div>
+
+    <div class="pdp__info">
+      <div style="display:grid;gap:10px">
+        {%- if product.vendor != blank %}<p class="eyebrow muted">{{ product.vendor | escape }}</p>{% endif %}
+        <h1 class="heading">{{ product.title | escape }}</h1>
+        <p class="pdp__price" data-price>{% render 'price', product: product, variant: current_variant %}</p>
+        {%- if cart.taxes_included == false and section.settings.show_tax_note %}<p class="muted" style="margin:0;font-size:var(--fs-xs)">{{ 'products.tax_note' | t }}</p>{% endif %}
+      </div>
+
+      {%- form 'product', product, class: 'pdp__form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          <div class="options">
+            {%- for option in product.options_with_values -%}
+              <div class="option">
+                <label class="title-sm" for="option-{{ section.id }}-{{ forloop.index }}">{{ option.name | escape }}</label>
+                <div class="select">
+                  <select id="option-{{ section.id }}-{{ forloop.index }}" data-option>
+                    {%- for value in option.values -%}
+                      <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value | escape }}</option>
+                    {%- endfor -%}
+                  </select>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endunless -%}
+        <div class="buy-row">
+          <div class="qty">
+            <button type="button" aria-label="{{ 'products.decrease' | t }}" data-step="-1">−</button>
+            <label class="visually-hidden" for="qty-{{ section.id }}">{{ 'cart.quantity' | t }}</label>
+            <input id="qty-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+            <button type="button" aria-label="{{ 'products.increase' | t }}" data-step="1">+</button>
+          </div>
+          <button class="btn" type="submit" data-add-btn{% unless current_variant.available %} disabled{% endunless %}>
+            {%- if current_variant.available %}{{ 'products.add_to_bag' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif -%}
+          </button>
+        </div>
+        {{ form | payment_terms }}
+      {%- endform -%}
+
+      {%- assign perks = section.settings.perks | newline_to_br | split: '<br />' -%}
+      {%- if section.settings.perks != blank -%}
+        <ul class="perks">
+          {%- for perk in perks -%}{%- assign p = perk | strip -%}{% if p != blank %}<li>{{ p | escape }}</li>{% endif %}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="accordion">
+        {%- if product.description != blank -%}
+          <details open><summary>{{ 'products.details' | t }}</summary><div class="rte">{{ product.description }}</div></details>
+        {%- endif -%}
+        {%- if ingredients != blank -%}
+          <details><summary>{{ 'products.ingredients' | t }}</summary><div class="rte">{{ ingredients | metafield_tag }}</div></details>
+        {%- endif -%}
+        {%- if directions != blank -%}
+          <details><summary>{{ 'products.directions' | t }}</summary><div class="rte">{{ directions | metafield_tag }}</div></details>
+        {%- endif -%}
+        {%- if section.settings.shipping_text != blank -%}
+          <details><summary>{{ 'products.shipping' | t }}</summary><div class="rte">{{ section.settings.shipping_text }}</div></details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "textarea", "id": "perks", "label": "Points under the button", "default": "Free local delivery in Kingston, every day\nShips across Canada\nPick up in store at 233 Princess Street", "info": "One per line." },
+    { "type": "richtext", "id": "shipping_text", "label": "Shipping & returns text", "default": "<p>Local delivery in Kingston every day, and shipping across Canada. See our shipping and returns policies for details.</p>" },
+    { "type": "checkbox", "id": "show_tax_note", "label": "Show \"taxes calculated at checkout\"", "default": true },
+    { "type": "text", "id": "crumb_fallback", "label": "Breadcrumb collection", "info": "Handle of the collection to show in the breadcrumb when the product was not opened from a collection. Defaults to the product's first collection." },
+    { "type": "paragraph", "content": "Ingredients and How to use come from the product metafields custom.ingredients and custom.directions, if they exist." }
+  ]
+}
+{% endschema %}

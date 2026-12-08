@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "hero": { "type": "hero-video", "settings": {} },
+    "categories": { "type": "category-rail", "settings": { "menu": "main-menu" } },
+    "best-sellers": {
+      "type": "featured-collection",
+      "settings": { "collection": "", "eyebrow": "Shop favourites", "heading": "Best sellers", "link_label": "Shop all", "limit": 8, "layout": "rail" }
+    },
+    "made-in-canada": {
+      "type": "image-with-text",
+      "settings": {
+        "style": "forest",
+        "image_right": false,
+        "fallback_image": "routine-shelf.jpg",
+        "eyebrow": "Made in Canada",
+        "heading": "Clean ingredients, chosen by a nutritionist",
+        "text": "<p>Most of what we carry is made in Ontario or elsewhere in Canada. Every product is checked for thoughtfully sourced, effective ingredients before it reaches our shelves.</p>",
+        "button_label": "Our story",
+        "button_link": "/pages/about-us"
+      }
+    },
+    "tiles": {
+      "type": "collection-tiles",
+      "settings": { "eyebrow": "Shop by category", "heading": "Find what you need" },
+      "blocks": {
+        "health": { "type": "collection", "settings": { "collection": "health", "title": "Health", "fallback_image": "store-interior-sm.jpg" } },
+        "wellness": { "type": "collection", "settings": { "collection": "wellness", "title": "Wellness", "fallback_image": "routine-shelf-sm.jpg" } },
+        "home": { "type": "collection", "settings": { "collection": "home", "title": "Home", "fallback_image": "store-interior-sm.jpg" } },
+        "snacks": { "type": "collection", "settings": { "collection": "snacks", "title": "Snacks", "fallback_image": "none" } },
+        "supplements": { "type": "collection", "settings": { "collection": "supplements", "title": "Supplements", "fallback_image": "none" } },
+        "sale": { "type": "collection", "settings": { "collection": "sale", "title": "Sale", "fallback_image": "none", "tone": "forest" } }
+      },
+      "block_order": ["health", "wellness", "home", "snacks", "supplements", "sale"]
+    },
+    "values": {
+      "type": "values",
+      "settings": { "tight": true },
+      "blocks": {
+        "delivery": { "type": "point", "settings": { "title": "Local delivery, daily", "text": "Kingston orders go out every day. Everywhere else in Canada ships from our Princess Street shop." } },
+        "curated": { "type": "point", "settings": { "title": "Nutritionist curated", "text": "Owner Alex is a graduate of the Canadian School of Natural Nutrition and picks every product on the shelf." } },
+        "ask": { "type": "point", "settings": { "title": "Ask us anything", "text": "Come in or call 613-766-4443. We'll help you find what fits your goals and your routine." } }
+      },
+      "block_order": ["delivery", "curated", "ask"]
+    },
+    "supplements": {
+      "type": "featured-collection",
+      "settings": { "collection": "supplements", "eyebrow": "Practitioner quality", "heading": "Supplements", "link_label": "Shop supplements", "limit": 8, "layout": "rail" }
+    },
+    "visit": {
+      "type": "image-with-text",
+      "settings": {
+        "style": "light",
+        "image_right": true,
+        "fallback_image": "store-interior.jpg",
+        "image_position": "object-position: 50% 40%",
+        "eyebrow": "233 Princess Street",
+        "heading": "Come in and slow down",
+        "text": "<p>Follow the scent of essential oils to our shop in downtown Kingston. Browse, ask questions, and leave with something that suits you.</p>",
+        "button_label": "Hours & directions",
+        "button_link": "/pages/visit",
+        "link_label": "Services & events",
+        "link_url": "/pages/services-events"
+      }
+    },
+    "journal": { "type": "featured-blog", "settings": {} }
+  },
+  "order": ["hero", "categories", "best-sellers", "made-in-canada", "tiles", "values", "supplements", "visit", "journal"]
+}

@@ -1,0 +1,17 @@
+{%- comment -%} Usage: {% render 'collection-tile', title: 'Health', url: '/collections/health', collection: collection %} {%- endcomment -%}
+{%- liquid
+  assign tone = 'tile--plain'
+  if collection.handle == 'sale'
+    assign tone = 'tile--forest'
+  endif
+-%}
+{%- if collection.image -%}
+  <a class="tile" href="{{ url }}">
+    {{ collection.image | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000', sizes: '(min-width: 900px) 33vw, 50vw', alt: '' }}
+    <span class="tile__label"><span class="heading" style="font-size:var(--fs-md)">{{ title | escape }}</span><span class="tile__count">{{ 'collections.shop' | t }}</span></span>
+  </a>
+{%- else -%}
+  <a class="tile {{ tone }}" href="{{ url }}">
+    <span class="tile__label"><span class="heading" style="font-size:var(--fs-md)">{{ title | escape }}</span><span class="tile__count">{{ 'collections.shop' | t }}</span></span>
+  </a>
+{%- endif -%}

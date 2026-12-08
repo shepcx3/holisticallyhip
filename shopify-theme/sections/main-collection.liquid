@@ -1,0 +1,171 @@
+{%- liquid
+  assign nav_links = blank
+  for link in section.settings.menu.links
+    if link.links.size > 0
+      assign nav_links = link.links
+      break
+    endif
+  endfor
+  assign active_count = 0
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+{%- paginate collection.products by section.settings.per_page -%}
+  <header class="wrap page-head">
+    <nav class="crumbs" aria-label="{{ 'general.breadcrumb' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a><span>/</span>
+      <a href="{{ routes.collections_url }}">{{ 'collections.shop' | t }}</a><span>/</span>
+      <span>{{ collection.title | escape }}</span>
+    </nav>
+    <h1 class="display">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank %}<div class="lede muted rte">{{ collection.description }}</div>{% endif %}
+  </header>
+
+  {%- if nav_links != blank -%}
+    <nav class="wrap" aria-label="{{ 'collections.categories' | t }}">
+      <ul class="subnav">
+        {%- for link in nav_links -%}
+          <li><a class="chip" href="{{ link.url }}"{% if link.current or link.object.handle == collection.handle %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
+  <form id="collection-filters" action="{{ collection.url }}" method="get" data-filter-form>
+    {%- if collection.terms != blank %}<input type="hidden" name="q" value="{{ collection.terms | escape }}">{% endif -%}
+  </form>
+
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="toolbar__start">
+        {%- if collection.filters.size > 0 -%}
+          <button class="toolbar__filter" type="button" aria-controls="filter-drawer" aria-expanded="false" data-open="filter-drawer">
+            {%- render 'icon', name: 'filter' -%}
+            <span>{{ 'collections.filter' | t }}{% if active_count > 0 %} ({{ active_count }}){% endif %}</span>
+          </button>
+        {%- endif -%}
+        <span class="toolbar__count">{{ 'collections.product_count' | t: count: collection.products_count }}</span>
+      </div>
+      <div>
+        <label class="visually-hidden" for="sort-{{ section.id }}">{{ 'collections.sort' | t }}</label>
+        <select id="sort-{{ section.id }}" name="sort_by" form="collection-filters" data-sort>
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap collection-body">
+    {%- if active_count > 0 -%}
+      <ul class="active-filters" aria-label="{{ 'collections.active_filters' | t }}">
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+              <li><a class="chip" href="{{ filter.url_to_remove }}">
+                {{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }}
+                <span aria-hidden="true">×</span><span class="visually-hidden">{{ 'collections.remove' | t }}</span>
+              </a></li>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}
+              <li><a class="chip" href="{{ value.url_to_remove }}">{{ value.label | escape }} <span aria-hidden="true">×</span><span class="visually-hidden">{{ 'collections.remove' | t }}</span></a></li>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <li><a class="link" href="{{ collection.url }}?sort_by={{ sort_by }}">{{ 'collections.clear_all' | t }}</a></li>
+      </ul>
+    {%- endif -%}
+
+    {%- if collection.products.size > 0 -%}
+      <div class="product-grid">
+        {%- for product in collection.products -%}
+          {%- liquid
+            assign eager = false
+            if forloop.index <= 4
+              assign eager = true
+            endif
+          -%}
+          {% render 'product-card', product: product, eager: eager %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="empty-state">
+        <p class="heading" style="font-size:var(--fs-md)">{{ 'collections.empty' | t }}</p>
+        {%- if active_count > 0 %}<a class="btn" href="{{ collection.url }}">{{ 'collections.clear_all' | t }}</a>{% endif %}
+      </div>
+    {%- endif -%}
+
+    {% render 'pagination', paginate: paginate %}
+  </section>
+
+  {%- if collection.filters.size > 0 -%}
+    <aside class="drawer drawer--left" id="filter-drawer" aria-label="{{ 'collections.filter' | t }}" aria-hidden="true">
+      <div class="drawer__head">
+        <span class="title-sm">{{ 'collections.filter' | t }}</span>
+        <button class="icon-btn" type="button" aria-label="{{ 'collections.close_filters' | t }}" data-close>{% render 'icon', name: 'close' %}</button>
+      </div>
+      <div class="drawer__body filters">
+        {%- for filter in collection.filters -%}
+          {%- if filter.values.size == 0 and filter.type != 'price_range' -%}{%- continue -%}{%- endif -%}
+          <details class="filter"{% if forloop.index <= 2 or filter.active_values.size > 0 %} open{% endif %}>
+            <summary>{{ filter.label | escape }}</summary>
+            {%- case filter.type -%}
+              {%- when 'price_range' -%}
+                <div class="filter__price">
+                  <label><span class="visually-hidden">{{ 'collections.from' | t }}</span>
+                    <input type="number" form="collection-filters" name="{{ filter.min_value.param_name }}" inputmode="decimal" min="0"
+                      placeholder="{{ 0 | money_without_currency }}"
+                      {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}>
+                  </label>
+                  <span aria-hidden="true">–</span>
+                  <label><span class="visually-hidden">{{ 'collections.to' | t }}</span>
+                    <input type="number" form="collection-filters" name="{{ filter.max_value.param_name }}" inputmode="decimal" min="0"
+                      placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                      {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}>
+                  </label>
+                </div>
+              {%- else -%}
+                <ul class="filter__list">
+                  {%- for value in filter.values -%}
+                    <li>
+                      <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <input type="checkbox" form="collection-filters" name="{{ value.param_name }}" value="{{ value.value }}"
+                          {% if value.active %}checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                        <span>{{ value.label | escape }}</span>
+                        <span class="muted">{{ value.count }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+            {%- endcase -%}
+          </details>
+        {%- endfor -%}
+      </div>
+      <div class="drawer__foot">
+        <button class="btn btn--block" type="submit" form="collection-filters">{{ 'collections.apply' | t }}</button>
+        <a class="link" style="justify-self:center" href="{{ collection.url }}">{{ 'collections.clear_all' | t }}</a>
+      </div>
+    </aside>
+  {%- endif -%}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 },
+    { "type": "link_list", "id": "menu", "label": "Category links menu", "default": "main-menu", "info": "Shows the sub-items of the first menu item that has them (Shop) as links above the products." },
+    { "type": "paragraph", "content": "Filters come from the Shopify Search & Discovery app. Add or reorder them there." }
+  ]
+}
+{% endschema %}

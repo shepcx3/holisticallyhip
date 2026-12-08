@@ -1,0 +1,26 @@
+{%- comment -%} Usage: {% render 'pagination', paginate: paginate %} {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+    {%- if paginate.previous -%}
+      <a class="link" href="{{ paginate.previous.url }}" rel="prev">{{ 'general.previous' | t }}</a>
+    {%- else -%}
+      <span></span>
+    {%- endif -%}
+    <span class="pagination__pages">
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}
+          <a href="{{ part.url }}">{{ part.title }}</a>
+        {%- elsif part.title == paginate.current_page -%}
+          <span aria-current="page">{{ part.title }}</span>
+        {%- else -%}
+          <span>{{ part.title }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </span>
+    {%- if paginate.next -%}
+      <a class="link" href="{{ paginate.next.url }}" rel="next">{{ 'general.next' | t }}</a>
+    {%- else -%}
+      <span></span>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

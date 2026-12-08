@@ -1,0 +1,32 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": { "layout": "split", "intro": "A Kingston wellness shop for high-integrity skincare, body care, home goods and natural health.", "eyebrow": "Our story", "heading": "Curated by a nutritionist" }
+    },
+    "values": {
+      "type": "values",
+      "settings": { "tight": false },
+      "blocks": {
+        "integrity": { "type": "point", "settings": { "title": "High integrity", "text": "Ingredients we would use ourselves, from brands we trust." } },
+        "canada": { "type": "point", "settings": { "title": "Canadian made", "text": "Most products come from Ontario and across Canada." } },
+        "advice": { "type": "point", "settings": { "title": "Personal advice", "text": "Ask in store or call 613-766-4443 for help finding the right fit." } }
+      },
+      "block_order": ["integrity", "canada", "advice"]
+    },
+    "visit": {
+      "type": "image-with-text",
+      "settings": {
+        "style": "forest",
+        "image_right": true,
+        "fallback_image": "routine-shelf.jpg",
+        "eyebrow": "Visit",
+        "heading": "233 Princess Street, Kingston",
+        "text": "<p>Open seven days a week in downtown Kingston.</p>",
+        "button_label": "Hours & directions",
+        "button_link": "/pages/visit"
+      }
+    }
+  },
+  "order": ["main", "values", "visit"]
+}

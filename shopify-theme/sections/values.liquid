@@ -1,0 +1,33 @@
+<section class="{% if section.settings.tight %}section--tight{% else %}section{% endif %}">
+  <div class="wrap">
+    <div class="values">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <p class="title-sm">{{ block.settings.title | escape }}</p>
+          <p>{{ block.settings.text | escape }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Three points",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "checkbox", "id": "tight", "label": "Less space above and below", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Local delivery, daily" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Kingston orders go out every day." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Three points", "blocks": [{ "type": "point" }, { "type": "point" }, { "type": "point" }] }]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+{%- layout none -%}
+{%- assign initial_value = gift_card.initial_value | money -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_card.title' | t: value: initial_value }} | {{ shop.name }}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&display=swap">
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="wrap page-head" style="padding-bottom:var(--section)">
+    <img src="{{ 'wordmark-dark.png' | asset_url }}" alt="{{ shop.name | escape }}" width="1071" height="113" style="height:20px;width:auto">
+    <h1 class="display" style="font-size:var(--fs-lg)">{{ 'gift_card.title' | t: value: initial_value }}</h1>
+    {%- if gift_card.enabled == false or gift_card.expired -%}
+      <p class="lede muted">{{ 'gift_card.expired' | t }}</p>
+    {%- endif -%}
+    <p class="lede">{{ 'gift_card.balance' | t }} {{ gift_card.balance | money }}</p>
+    <p class="title-sm">{{ 'gift_card.code' | t }}</p>
+    <p class="heading" style="font-size:var(--fs-md)">{{ gift_card.code | format_code }}</p>
+    <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
+    <script>
+      window.addEventListener("load", function () {
+        var el = document.getElementById("QrCode");
+        if (window.QRCode) new QRCode(el, { text: el.dataset.identifier, width: 120, height: 120 });
+      });
+    </script>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a class="btn" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
+      <button class="btn btn--ghost" type="button" onclick="window.print()">{{ 'gift_card.print' | t }}</button>
+    </div>
+  </main>
+</body>
+</html>

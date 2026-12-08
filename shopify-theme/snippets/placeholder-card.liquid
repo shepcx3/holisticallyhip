@@ -1,0 +1,9 @@
+{%- comment -%} Shown in the theme editor when a section has no collection or products yet. {%- endcomment -%}
+<article class="card">
+  <div class="card__media"><div class="card__ph"><img src="{{ 'leaf-dark.png' | asset_url }}" alt="" width="111" height="105"><span>{{ 'products.placeholder' | t }}</span></div></div>
+  <div class="card__info">
+    <span class="card__brand">{{ 'products.placeholder_brand' | t }}</span>
+    <span class="card__name">{{ 'products.placeholder_name' | t }}</span>
+    <span class="card__price muted">{{ 1999 | money }}</span>
+  </div>
+</article>

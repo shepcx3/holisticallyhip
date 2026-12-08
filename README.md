@@ -49,3 +49,7 @@ The cart, search, accounts and newsletter sign-up are visual only in the prototy
 - The About copy, which is a draft written from public information.
 - Services, events and blog posts. Those sections use placeholders.
 - More photography. Snacks, Supplements and Sale have no category images yet.
+
+## Matching product pictures
+
+`tools/match_images.py` lines up a folder of downloaded product pictures with the store's products. It writes a spreadsheet with each product's title, product link, picture link and matching file, plus lists of products with no picture and pictures with no product. Run it with `--help` for usage.

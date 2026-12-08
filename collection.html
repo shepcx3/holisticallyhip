@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/data/products.js" defer></script>
   <script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="collection">
@@ -28,22 +29,29 @@
     <div class="toolbar">
       <div class="wrap">
         <span class="toolbar__count" data-c-count></span>
-        <label class="visually-hidden" for="sort">Sort products</label>
-        <select id="sort">
-          <option>Featured</option>
-          <option>Best selling</option>
-          <option>Price, low to high</option>
-          <option>Price, high to low</option>
-          <option>Newest</option>
-        </select>
+        <div class="toolbar__tools">
+          <label class="visually-hidden" for="brand">Filter by brand</label>
+          <select id="brand" data-c-brand></select>
+          <label class="visually-hidden" for="sort">Sort products</label>
+          <select id="sort" data-c-sort>
+            <option value="featured">Featured</option>
+            <option value="az">Name, A to Z</option>
+            <option value="za">Name, Z to A</option>
+            <option value="brand">Brand, A to Z</option>
+          </select>
+        </div>
       </div>
     </div>
     <section class="wrap" style="padding-bottom:var(--section)">
-      <ul class="subnav" style="justify-content:flex-start" data-c-subs aria-label="Filter by type"></ul>
       <div class="product-grid" data-c-grid></div>
+      <p class="collection-empty muted" data-c-empty hidden></p>
+      <div class="load-more">
+        <span class="toolbar__count" data-c-progress></span>
+        <button class="btn btn--ghost" type="button" data-c-more>Show more</button>
+      </div>
       <div class="notice">
         <strong class="title-sm" style="color:var(--ink)">Prototype note</strong>
-        <span>These are sample products to show the layout. The full catalogue of 1,004 products, with prices, stock and filters, loads from Shopify on the live site.</span>
+        <span>These are the store's real products and pictures. Categories here are a best guess from the product names, and prices, stock and filters load from Shopify on the live site.</span>
       </div>
     </section>
   </div>

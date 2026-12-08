@@ -14,7 +14,7 @@ Open `index.html` in a browser. There is no build step and no dependencies. Font
 | --- | --- |
 | `index.html` | Home |
 | `shop.html` | Shop landing (all categories) |
-| `collection.html#<handle>` | Collection template: `health`, `wellness`, `home`, `snacks`, `supplements`, `sale` |
+| `collection.html#<handle>` | Collection template: `all`, `health`, `wellness`, `home`, `snacks`, `supplements`, `sale`. `#q=<words>` shows search results |
 | `product.html#<handle>` | Product template |
 | `about.html` | About Us |
 | `journal.html` | Blog & Recipes |
@@ -24,7 +24,9 @@ Open `index.html` in a browser. There is no build step and no dependencies. Font
 ## Structure
 
 - `assets/css/styles.css`: design tokens (colour, type, spacing) and all components.
-- `assets/js/site.js`: renders the shared announcement bar, header, mega menu, mobile menu, cart drawer, search panel, newsletter and footer. It also holds the store info (`STORE`), the collections (`COLLECTIONS`) and a few sample products (`PRODUCTS`).
+- `assets/js/site.js`: renders the shared announcement bar, header, mega menu, mobile menu, cart drawer, search panel, newsletter and footer. It also holds the store info (`STORE`) and the collections (`COLLECTIONS`), and builds the product cards, collection pages, search and product pages from the product list.
+- `data/products.csv`: the store's products, one row each: title, product link, picture link.
+- `assets/data/products.js`: the product list the pages load, generated from the CSV by `tools/build_products.py`.
 - `assets/img/`: the client's photos and a transparent logo and wordmark traced from their logo.
 - `assets/video/`: the home page hero video, web-compressed from the 4K source. Large or high-density screens get a 2560px version, other desktops 1920px, and phones a 1080×1350 (4:5) crop. Each has an MP4 and a smaller WebM, plus a still that shows while the video loads and for visitors with reduced motion or data saver on.
 - `media-source/`: the original uploaded footage and stills, kept for re-editing. The site doesn't use these files.
@@ -37,10 +39,23 @@ The Shopify theme is in [`shopify-theme/`](shopify-theme/README.md). It uses the
 | --- | --- |
 | `STORE` | Theme settings |
 | `NAV` and `COLLECTIONS` | The main menu and collections |
-| `PRODUCTS` | The live catalogue (1,004 products) |
+| `assets/data/products.js` | The live catalogue |
 | Header, footer and drawers | Theme sections |
 
-The cart, search, accounts and newsletter sign-up are visual only in the prototype.
+The cart, accounts and newsletter sign-up are visual only in the prototype. Search works on product names and brands.
+
+## Products
+
+The prototype shows the store's real products (708) with their pictures. To update them, edit `data/products.csv` and run:
+
+```
+python3 tools/build_products.py
+```
+
+- **Pictures** load from the store's Shopify image server, resized to fit. If one fails to load, the page tries a local copy at `assets/products/<product-handle>.<ext>` and then shows the leaf placeholder. To work offline, copy the downloaded pictures folder to `assets/products/`.
+- **Brand** is read from the start of each title.
+- **Categories** are a best guess from the brand and the words in the title, because the list has no category column. The Shopify theme uses the store's real collections instead.
+- **Prices** aren't in the list, so cards show none and Sale is empty. Add a `Price`, `Compare At Price`, `Brand` or `Collections` column to the CSV and the build script picks it up.
 
 ## To confirm with the client
 

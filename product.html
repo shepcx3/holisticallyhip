@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/data/products.js" defer></script>
   <script src="assets/js/site.js" defer></script>
 </head>
 <body data-page="product">
@@ -26,8 +27,9 @@
         <div style="display:grid;gap:10px">
           <p class="eyebrow muted" data-p-brand></p>
           <h1 class="heading" data-p-name></h1>
-          <p class="pdp__price" style="margin:0" data-p-price></p>
-          <p class="muted" style="margin:0;font-size:var(--fs-sm)" data-p-variant></p>
+          <p class="pdp__price" style="margin:0" data-p-price hidden></p>
+          <p class="muted" style="margin:0;font-size:var(--fs-sm)" data-p-note>Price, sizes and stock load from Shopify on the live site.</p>
+          <p style="margin:0"><a class="link" data-p-live href="https://holisticallyhip.ca/" target="_blank" rel="noopener">See it on holisticallyhip.ca</a></p>
         </div>
         <div class="buy-row">
           <div class="qty">

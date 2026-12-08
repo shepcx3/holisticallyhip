@@ -393,6 +393,9 @@ input { font: inherit; color: inherit; }
   position: relative; aspect-ratio: 3 / 4; background: var(--surface); overflow: hidden;
 }
 .card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+/* Product photos are packshots: show them whole on white, never cropped. */
+.card__media:has(.product-img), .pdp__gallery > :has(.product-img) { background: #fff; }
+.card__media .product-img, .pdp__gallery .product-img { object-fit: contain; padding: 8%; }
 .card:hover .card__media img { transform: scale(1.03); }
 .card__ph {
   position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px;
@@ -501,6 +504,15 @@ input { font: inherit; color: inherit; }
   border: 0; background: transparent; color: var(--ink); padding: 6px 0; cursor: pointer;
 }
 
+.toolbar__count { flex: none; }
+.toolbar__tools { display: flex; align-items: center; justify-content: flex-end; gap: 16px; min-width: 0; flex: 1; }
+.toolbar__tools select { min-width: 0; max-width: 46%; text-overflow: ellipsis; }
+@media (min-width: 760px) { .toolbar__tools { gap: 24px; } .toolbar__tools select { max-width: 260px; } }
+[hidden] { display: none !important; }
+.load-more { display: grid; justify-items: center; gap: 16px; margin-top: 48px; }
+.load-more:has([data-c-more][hidden]) { margin-top: 32px; }
+.collection-empty { max-width: 52ch; margin: 24px auto 0; text-align: center; }
+
 .notice {
   border: 1px dashed var(--line); padding: 18px 20px; font-size: var(--fs-sm); color: var(--muted);
   display: grid; gap: 4px; margin-top: 40px;
@@ -513,6 +525,7 @@ input { font: inherit; color: inherit; }
 @media (min-width: 900px) { .pdp__gallery { grid-template-columns: 1fr 1fr; } }
 .pdp__gallery > * { aspect-ratio: 3 / 4; background: var(--surface); position: relative; overflow: hidden; }
 .pdp__gallery img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .pdp__gallery > :only-child { grid-column: 1 / -1; aspect-ratio: 1; } }
 .pdp__info { display: grid; gap: 20px; align-content: start; }
 @media (min-width: 900px) { .pdp__info { position: sticky; top: calc(var(--header-h) + 32px); } }
 .pdp__price { font-size: var(--fs-md); font-variant-numeric: tabular-nums; }
